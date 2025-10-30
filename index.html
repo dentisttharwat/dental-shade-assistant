@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Shade Matching Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">🦷 Dental Shade Matching Assistant</h1>
+                <p class="header-subtitle">Professional Tool for Accurate Shade Selection &amp; Dental Restorations</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-button active" data-tab="home">Home</button>
+            <button class="tab-button" data-tab="vita-classical">VITA Classical</button>
+            <button class="tab-button" data-tab="vita-3d">VITA 3D-Master</button>
+            <button class="tab-button" data-tab="best-practices">Best Practices</button>
+            <button class="tab-button" data-tab="factors">Factors</button>
+            <button class="tab-button" data-tab="reference">Quick Reference</button>
+            <button class="tab-button" data-tab="notes">Notes</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Tab -->
+            <section id="home" class="tab-content active">
+                <div class="intro-section">
+                    <h2>Welcome to the Dental Shade Matching Assistant</h2>
+                    <p class="intro-text">
+                        This comprehensive tool is designed to help dental professionals with accurate shade selection 
+                        for dental restorations. Whether you're using the traditional VITA Classical shade guide or 
+                        the systematic VITA 3D-Master system, this assistant provides all the information you need 
+                        for precise shade matching.
+                    </p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>VITA Classical Guide</h3>
+                            <p>Interactive display of all 16 traditional VITA shades organized by groups (A, B, C, D)</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>VITA 3D-Master System</h3>
+                            <p>Systematic 3-step approach with 26 shades based on Value, Chroma, and Hue</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">✅</div>
+                            <h3>Best Practices</h3>
+                            <p>Evidence-based clinical guidelines for accurate shade matching</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Quick Reference</h3>
+                            <p>Fast conversion between VITA Classical and 3D-Master systems</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>🔬 Professional Shade Matching</h3>
+                        <p>
+                            Accurate shade matching is critical for aesthetic dental restorations. This tool combines 
+                            traditional and modern shade selection systems with clinical best practices to help you 
+                            achieve optimal results for your patients.
+                        </p>
+                        <p>
+                            <strong>Key Features:</strong> Interactive shade guides, systematic selection tools, 
+                            clinical guidelines, conversion charts, and note-taking for case documentation.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VITA Classical Tab -->
+            <section id="vita-classical" class="tab-content">
+                <div class="section-header">
+                    <h2>VITA Classical Shade Guide</h2>
+                    <p>Traditional 16-shade system organized into 4 color groups</p>
+                </div>
+
+                <div class="shade-groups">
+                    <!-- A Shades -->
+                    <div class="shade-group">
+                        <h3 class="group-title">A Shades - Reddish-brownish</h3>
+                        <div class="shade-cards" id="a-shades"></div>
+                    </div>
+
+                    <!-- B Shades -->
+                    <div class="shade-group">
+                        <h3 class="group-title">B Shades - Reddish-yellowish</h3>
+                        <div class="shade-cards" id="b-shades"></div>
+                    </div>
+
+                    <!-- C Shades -->
+                    <div class="shade-group">
+                        <h3 class="group-title">C Shades - Greyish</h3>
+                        <div class="shade-cards" id="c-shades"></div>
+                    </div>
+
+                    <!-- D Shades -->
+                    <div class="shade-group">
+                        <h3 class="group-title">D Shades - Reddish-grey</h3>
+                        <div class="shade-cards" id="d-shades"></div>
+                    </div>
+                </div>
+
+                <!-- Shade Detail Modal -->
+                <div id="shade-modal" class="modal">
+                    <div class="modal-content">
+                        <button class="modal-close" onclick="closeShadeModal()">&times;</button>
+                        <div id="shade-detail"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VITA 3D-Master Tab -->
+            <section id="vita-3d" class="tab-content">
+                <div class="section-header">
+                    <h2>VITA 3D-Master System</h2>
+                    <p>Systematic 3-step approach to shade selection - 26 shades total</p>
+                </div>
+
+                <div class="master-3d-content">
+                    <div class="system-info">
+                        <h3>Three-Dimensional Shade Selection</h3>
+                        <div class="dimension-cards">
+                            <div class="dimension-card">
+                                <h4>Step 1: Value (Lightness)</h4>
+                                <p>Determine brightness level from 1 (lightest) to 5 (darkest)</p>
+                            </div>
+                            <div class="dimension-card">
+                                <h4>Step 2: Chroma (Saturation)</h4>
+                                <p>Select color intensity: 1, 1.5, 2, 2.5, or 3</p>
+                            </div>
+                            <div class="dimension-card">
+                                <h4>Step 3: Hue (Color Tone)</h4>
+                                <p>Choose color tone: L (yellowish), M (medium), R (reddish)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="selector-tool">
+                        <h3>Interactive Shade Selector</h3>
+                        <div class="selector-controls">
+                            <div class="control-group">
+                                <label>Value (Lightness):</label>
+                                <select id="value-select">
+                                    <option value="">Select Value...</option>
+                                    <option value="0">0 (Bleach Shade)</option>
+                                    <option value="1">1 (Lightest)</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5 (Darkest)</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Chroma (Saturation):</label>
+                                <select id="chroma-select">
+                                    <option value="">Select Chroma...</option>
+                                    <option value="1">1 (Low)</option>
+                                    <option value="1.5">1.5</option>
+                                    <option value="2">2</option>
+                                    <option value="2.5">2.5</option>
+                                    <option value="3">3 (High)</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Hue (Color Tone):</label>
+                                <select id="hue-select">
+                                    <option value="">Select Hue...</option>
+                                    <option value="L">L (Yellowish)</option>
+                                    <option value="M">M (Medium)</option>
+                                    <option value="R">R (Reddish)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="selected-shade" class="selected-result"></div>
+                    </div>
+
+                    <div class="all-shades-grid">
+                        <h3>All 26 VITA 3D-Master Shades</h3>
+                        <div class="master-shades-grid" id="master-shades"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Best Practices Tab -->
+            <section id="best-practices" class="tab-content">
+                <div class="section-header">
+                    <h2>Shade Matching Best Practices</h2>
+                    <p>Evidence-based clinical guidelines for accurate shade selection</p>
+                </div>
+
+                <div class="practices-list" id="practices-list"></div>
+
+                <div class="info-box">
+                    <h3>💡 Professional Tip</h3>
+                    <p>
+                        Always use color-corrected lighting (5500K-6500K) for shade matching. This mimics natural 
+                        daylight and provides the most accurate color perception. Consider using spectrophotometers 
+                        for complex cases requiring precise shade analysis.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Factors Affecting Tab -->
+            <section id="factors" class="tab-content">
+                <div class="section-header">
+                    <h2>Factors Affecting Shade Matching</h2>
+                    <p>Understanding variables that influence shade perception and accuracy</p>
+                </div>
+
+                <div class="factors-grid" id="factors-grid"></div>
+
+                <div class="info-box">
+                    <h3>⚠️ Important Consideration</h3>
+                    <p>
+                        Shade matching accuracy can be affected by multiple factors. Being aware of these variables 
+                        and controlling them when possible will significantly improve your shade selection results. 
+                        The optimal time for shade matching is between 10 AM - 2 PM under natural daylight conditions.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Quick Reference Tab -->
+            <section id="reference" class="tab-content">
+                <div class="section-header">
+                    <h2>Quick Reference &amp; Conversion Guide</h2>
+                    <p>Convert between VITA Classical and VITA 3D-Master systems</p>
+                </div>
+
+                <div class="conversion-tool">
+                    <div class="conversion-controls">
+                        <h3>Shade Conversion</h3>
+                        <div class="control-group">
+                            <label>VITA Classical Shade:</label>
+                            <select id="classical-shade" onchange="convertShade()">
+                                <option value="">Select shade...</option>
+                            </select>
+                        </div>
+                        <div id="conversion-result" class="conversion-result"></div>
+                    </div>
+
+                    <div class="conversion-table">
+                        <h3>Complete Conversion Chart</h3>
+                        <table id="conversion-table">
+                            <thead>
+                                <tr>
+                                    <th>VITA Classical</th>
+                                    <th>VITA 3D-Master</th>
+                                </tr>
+                            </thead>
+                            <tbody id="conversion-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Tab -->
+            <section id="notes" class="tab-content">
+                <div class="section-header">
+                    <h2>Clinical Notes</h2>
+                    <p>Document shade selections and observations (stored in memory only)</p>
+                </div>
+
+                <div class="notes-section">
+                    <div class="note-input">
+                        <label for="note-title">Case/Patient Reference:</label>
+                        <input type="text" id="note-title" placeholder="e.g., Patient Name or Case ID">
+                        
+                        <label for="note-text">Shade Selection Notes:</label>
+                        <textarea id="note-text" rows="6" placeholder="Record shade selections, lighting conditions, special observations, etc."></textarea>
+                        
+                        <button class="btn btn--primary" onclick="saveNote()">Save Note</button>
+                    </div>
+
+                    <div class="notes-list">
+                        <h3>Saved Notes</h3>
+                        <div id="notes-display">
+                            <p class="empty-state">No notes yet. Add your first clinical note above.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>📝 Note About Data Storage</h3>
+                    <p>
+                        Notes are stored in memory during this session only. For permanent record-keeping, 
+                        please copy important notes to your practice management system or patient records.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dental Shade Matching Assistant - Professional Tool for Dentists</p>
+            <p class="footer-note">For educational and clinical reference purposes</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
